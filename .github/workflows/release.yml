@@ -1,0 +1,19 @@
+name: release
+on:
+  push:
+    paths: [".github/workflows/release.yml"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join the installer and check it
+        run: |
+          cat part_0 part_1 part_2 part_3 part_4 part_5 > MishmishSetup.exe
+          echo "edfe52c45e47ad653668ddf8f607a89525928feb3391aaf72c4a539bdbe03329  MishmishSetup.exe" | sha256sum -c
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v1.0 MishmishSetup.exe --title "Mishmish 1.0" --notes "Windows 10/11"
