@@ -1,0 +1,19 @@
+name: publish
+on:
+  push:
+    paths: ["VERSION", ".github/workflows/publish.yml"]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join the installer and check it
+        run: |
+          cat part_? > MishmishSetup.exe
+          sha256sum -c sha256.txt
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$(cat VERSION)" MishmishSetup.exe --title "Mishmish $(cat VERSION)" --notes "Windows 10/11"
