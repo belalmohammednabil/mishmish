@@ -28,5 +28,6 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           cp build/android/app/build/outputs/apk/release/app-release.apk Mishmish.apk
-          gh release view android >/dev/null 2>&1 || gh release create android --latest=false --title "مشمش وصحابه - أندرويد" --notes "نزّل Mishmish.apk وافتحه على موبايل أندرويد."
-          gh release upload android Mishmish.apk --clobber
+          gh release view android >/dev/null 2>&1 || gh release create android --latest=false --title "صُحبة - أندرويد" --notes "نزّل Suhba.apk وافتحه على موبايل أندرويد."
+          cp Mishmish.apk Suhba.apk
+          gh release upload android Mishmish.apk Suhba.apk --clobber
