@@ -1,0 +1,32 @@
+name: android
+on:
+  push:
+    paths: ['ANDROID_VERSION']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the app source
+        run: |
+          cat $(ls apk_src_* | sort -V) > src.tgz
+          sha256sum -c apk_sha256.txt
+          mkdir build && tar xzf src.tgz -C build
+          mkdir -p build/android/app/src/main/assets
+          cp -r build/www build/android/app/src/main/assets/www
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - name: Build the APK
+        working-directory: build/android
+        run: gradle --no-daemon assembleRelease
+      - name: Publish the APK
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp build/android/app/build/outputs/apk/release/app-release.apk Mishmish.apk
+          gh release view android >/dev/null 2>&1 || gh release create android --latest=false --title "مشمش وصحابه - أندرويد" --notes "نزّل Mishmish.apk وافتحه على موبايل أندرويد."
+          gh release upload android Mishmish.apk --clobber
