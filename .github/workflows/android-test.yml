@@ -1,0 +1,32 @@
+name: android-test
+on:
+  push:
+    paths: ['TEST_VERSION']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the app source
+        run: |
+          cat $(ls tst_src_* | sort -V) > tst.tgz
+          sha256sum -c tst_sha256.txt
+          mkdir build && tar xzf tst.tgz -C build
+          mkdir -p build/android/app/src/main/assets
+          cp -r build/www build/android/app/src/main/assets/www
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - name: Build the APK
+        working-directory: build/android
+        run: gradle --no-daemon assembleRelease
+      - name: Publish the test APK (not the public link)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp build/android/app/build/outputs/apk/release/app-release.apk Suhba-test.apk
+          gh release view test >/dev/null 2>&1 || gh release create test --prerelease --latest=false --title "صُحبة - نسخة تجربة" --notes "نسخة تجربة فقط."
+          gh release upload test Suhba-test.apk --clobber
