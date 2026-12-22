@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join the parts and check them
         run: |
-          cat $(ls exe_* | sort -V) > MishmishSetup.exe
+          cat $(cat exe_parts.txt) > MishmishSetup.exe
           sha256sum -c sha256.txt
       - name: Publish the release
         env: { GH_TOKEN: '${{ github.token }}' }

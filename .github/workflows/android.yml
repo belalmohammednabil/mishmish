@@ -12,9 +12,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack the app source
         run: |
-          cat $(ls apk_src_* | sort -V) > src.tgz
-          sha256sum -c apk_sha256.txt
-          mkdir build && tar xzf src.tgz -C build
+          cat $(cat apk_parts.txt) > tst.tgz
+          sha256sum -c tst_sha256.txt
+          mkdir build && tar xzf tst.tgz -C build
           mkdir -p build/android/app/src/main/assets
           cp -r build/www build/android/app/src/main/assets/www
       - uses: actions/setup-java@v4
@@ -31,3 +31,4 @@ jobs:
           gh release view android >/dev/null 2>&1 || gh release create android --latest=false --title "صُحبة - أندرويد" --notes "نزّل Suhba.apk وافتحه على موبايل أندرويد."
           cp Mishmish.apk Suhba.apk
           gh release upload android Mishmish.apk Suhba.apk --clobber
+          gh release edit android --title "صُحبة - أندرويد"
