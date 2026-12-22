@@ -12,10 +12,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join the parts and check them
         run: |
-          cat $(cat exe_parts.txt) > MishmishSetup.exe
-          sha256sum -c sha256.txt
+          cat $(cat msi_parts.txt) > Suhba.msi
+          sha256sum -c msi_sha256.txt
       - name: Publish the release
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          cp MishmishSetup.exe SuhbaSetup.exe
-          gh release create "v$(cat VERSION)" SuhbaSetup.exe MishmishSetup.exe --title "صُحبة $(cat VERSION)" --notes "نزّل SuhbaSetup.exe وافتحه." --latest
+          gh release create "v$(cat VERSION)" Suhba.msi --title "صُحبة $(cat VERSION)" --notes "نزّل Suhba.msi ودوس عليه مرتين عشان يتثبت." --latest

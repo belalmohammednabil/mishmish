@@ -6,7 +6,7 @@
 
 <img src="cast.jpg" width="560" alt="مشمش والأسطى عبده وبطابيطو وبندق">
 
-## [نزّل للكمبيوتر (ويندوز)](https://github.com/belalmohammednabil/mishmish/releases/latest/download/SuhbaSetup.exe)
+## [نزّل للكمبيوتر (ويندوز)](https://github.com/belalmohammednabil/mishmish/releases/latest/download/Suhba.msi)
 
 ## [نزّل لموبايل أندرويد](https://github.com/belalmohammednabil/mishmish/releases/download/android/Suhba.apk)
 
