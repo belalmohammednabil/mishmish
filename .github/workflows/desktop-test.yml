@@ -1,0 +1,21 @@
+name: desktop-test
+on:
+  push:
+    paths: ['DTEST_VERSION']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  msi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join the parts and check them
+        run: |
+          cat $(cat dtest_parts.txt) > Suhba-test.msi
+          sha256sum -c dtest_sha256.txt
+      - name: Publish the test installer (not the public link)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view test >/dev/null 2>&1 || gh release create test --prerelease --latest=false --title "صُحبة - نسخة تجربة" --notes "نسخة تجربة فقط."
+          gh release upload test Suhba-test.msi --clobber
