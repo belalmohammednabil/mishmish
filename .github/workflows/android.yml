@@ -13,7 +13,7 @@ jobs:
       - name: Unpack the app source
         run: |
           cat $(cat apk_parts.txt) > tst.tgz
-          sha256sum -c a19_sha256.txt
+          sha256sum -c a20_sha256.txt
           mkdir build && tar xzf tst.tgz -C build
           mkdir -p build/android/app/src/main/assets
           cp -r build/www build/android/app/src/main/assets/www
